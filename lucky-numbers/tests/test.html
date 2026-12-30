@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lucky Numbers — Tests</title>
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 20px; background: #0f172a; color: #e2e8f0; }
+      .pass { color: #4ade80; }
+      .fail { color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <h1>Lucky Numbers — Unit Tests</h1>
+    <ul id="results"></ul>
+    <p id="summary"></p>
+    <script type="module">
+      import { runAllTests } from './game.test.js';
+      const results = runAllTests();
+      const ul = document.getElementById('results');
+      let passed = 0;
+      for (const r of results) {
+        const li = document.createElement('li');
+        li.className = r.ok ? 'pass' : 'fail';
+        li.textContent = r.ok ? `✓ ${r.name}` : `✗ ${r.name}: ${r.error}`;
+        ul.appendChild(li);
+        if (r.ok) passed += 1;
+      }
+      const summary = document.getElementById('summary');
+      summary.textContent = `${passed}/${results.length} tests passed`;
+      window.__TEST_RESULTS__ = { passed, total: results.length, results };
+    </script>
+  </body>
+</html>
